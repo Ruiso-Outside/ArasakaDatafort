@@ -271,7 +271,7 @@ const until = async (fn, ms = 15000) => { const t0 = Date.now(); while (Date.now
 
     console.log("meus jogos");
     // dois pacotes de mentira com a cara de um build Linux da Unreal
-    const TAR = path.join(process.env.SystemRoot || "C:\\Windows", "System32", "tar.exe");
+    const TAR = (process.platform === "win32" ? path.join(process.env.SystemRoot || "C:\\Windows", "System32", "tar.exe") : "tar");
     const mkPkg = (ver, file) => {
       const d = fs.mkdtempSync(path.join(TMP, "pkg-"));
       fs.mkdirSync(path.join(d, "Engine", "Binaries", "Linux"), { recursive: true });
