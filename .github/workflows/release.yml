@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths-ignore: ["**.md", ".gitignore", "test/**"]
   workflow_dispatch:
+  pull_request:
 permissions:
   contents: write
 concurrency:
@@ -13,8 +14,10 @@ concurrency:
   cancel-in-progress: false
 jobs:
   release:
-    uses: Ruiso-Outside/ArasakaCentral/.github/workflows/release-automatico.yml@main
+    uses: Ruiso-Outside/ArasakaCentral/.github/workflows/release-automatico.yml@claude/project-thread-anam61
     with:
+      publicar: false
+      central: claude/project-thread-anam61
       nome: Servidores
       montar: node scripts/make-module.js && node scripts/make-agent.js
       # o agente e o instalador saem juntos: as máquinas baixam os dois do último Release
