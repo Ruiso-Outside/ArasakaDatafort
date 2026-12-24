@@ -95,7 +95,7 @@ exports.activate = (ctx) => {
     const tmp = { host, port: Number(port) || 8443 };
     // primeiro contato: pega o certificado (confiança no primeiro uso, confirmada pelo código de uso único)
     const hello = await call(tmp, "GET", "/api/hello", null, { fingerprint: "*", auth: false, timeout: 8000 });
-    if (!hello.body || hello.body.agent !== "piphin") throw new Error("Nesse endereço não tem um Porto Agent");
+    if (!hello.body || hello.body.agent !== "piphin") throw new Error("Nesse endereço não tem um Agente de Servidores");
     const fp = hello.cert && hello.cert.fingerprint256;
     if (!fp || fp !== hello.body.fingerprint) throw new Error("O certificado da máquina não confere");
     const r = (await call(tmp, "POST", "/api/pair", { code: String(code || "").trim(), client: `Central (${os.hostname()})` }, { fingerprint: fp, auth: false })).body;
