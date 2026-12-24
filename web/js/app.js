@@ -143,7 +143,7 @@ async function refreshServerStats() {
 // ---------------------------------------------------------------- lateral
 function renderSide() {
   const v = S.view;
-  $("#side").innerHTML = `<div class="side-head"><i class="i i-server"></i>Arasaka Datafort</div>
+  $("#side").innerHTML = `<div class="side-head"><i class="i i-server"></i>Porto</div>
     <div class="side-list">
       ${S.nodes.map((n) => `<button class="side-node ${v.kind === "node" && v.node === n.id ? "on" : ""}" data-node="${n.id}"><span class="dot ${n.online ? "on" : ""}"></span><span class="nm" data-noi18n>${esc(n.name)}</span><i class="i i-hard-drive"></i></button>
         ${srvList(n.id).map((s) => `<button class="side-srv ${v.kind === "server" && v.server === s.id ? "on" : ""}" data-node="${n.id}" data-srv="${s.id}" title="${esc(STATE[s.state] || s.state)}"><span class="dot ${s.state}"></span><span class="nm" data-noi18n>${esc(s.name)}</span></button>`).join("")}`).join("")}
@@ -179,7 +179,7 @@ function home() {
 }
 function addNodeSteps() {
   return `<div class="card"><div class="steps">
-    <div class="step"><div><b>Instale o Datafort Agent no Ubuntu Server</b><p class="faint" style="margin:4px 0 10px">No terminal da máquina (ou por SSH), rode este comando. Ele instala o Docker se faltar, o agente e mostra um código.</p>
+    <div class="step"><div><b>Instale o Porto Agent no Ubuntu Server</b><p class="faint" style="margin:4px 0 10px">No terminal da máquina (ou por SSH), rode este comando. Ele instala o Docker se faltar, o agente e mostra um código.</p>
       <div class="cmdbox"><code id="installCmd" data-noi18n>...</code><button class="btn sm" data-act="copy-install"><i class="i i-copy"></i>Copiar</button></div></div></div>
     <div class="step"><div><b>Encontre a máquina</b><p class="faint" style="margin:4px 0 10px">Ela aparece aqui se estiver na mesma rede. Ou digite o endereço mostrado pelo instalador.</p>
       <div class="row" style="margin-bottom:10px"><button class="btn" data-act="discover"><i class="i i-radar"></i>Procurar na rede</button><span class="faint" id="discStatus"></span></div>
@@ -201,7 +201,7 @@ function nodeView() {
   const i = S.nodeInfo, list = srvList(n.id);
   return `<div class="head"><div class="ic"><i class="i i-hard-drive"></i></div>
       <div class="grow"><h1 class="t" data-noi18n>${esc(n.name)}</h1><div class="sub"><span class="pill ${n.online ? "running" : "offline"}">${n.online ? "Online" : "Fora do ar"}</span>
-        <span class="mono" data-noi18n>${esc(n.host)}:${n.port}</span>${i ? `<span>Datafort Agent ${esc(i.version)}</span>` : ""}</div></div>
+        <span class="mono" data-noi18n>${esc(n.host)}:${n.port}</span>${i ? `<span>Porto Agent ${esc(i.version)}</span>` : ""}</div></div>
       ${n.online ? "" : `<button class="btn violet" data-m="wake"><i class="i i-power"></i>Ligar pela rede</button>`}
       <button class="btn" data-act="rename-node"><i class="i i-pencil"></i>Renomear</button>
       <button class="btn ghost" data-act="remove-node" title="Esquecer esta máquina"><i class="i i-trash-2"></i></button></div>

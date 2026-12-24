@@ -148,7 +148,7 @@ function drawCharts() {
 function systemTab() {
   const o = M.over;
   return `<div class="m-grid">
-    <div class="card"><h3 class="h"><i class="i i-circle-arrow-up"></i>Datafort Agent</h3><div id="sysAgent">${empty(`<span class="spin"></span>`)}</div></div>
+    <div class="card"><h3 class="h"><i class="i i-circle-arrow-up"></i>Porto Agent</h3><div id="sysAgent">${empty(`<span class="spin"></span>`)}</div></div>
     <div class="card"><h3 class="h"><i class="i i-power"></i>Energia</h3>
       <p class="faint" style="margin-top:0">Os servidores param do jeito certo antes. Os que estavam ligados voltam sozinhos quando a máquina voltar.</p>
       <div class="row" style="flex-wrap:wrap"><button class="btn" data-m="power" data-v="reboot"><i class="i i-rotate-ccw"></i>Reiniciar a máquina</button><button class="btn danger" data-m="power" data-v="poweroff"><i class="i i-power"></i>Desligar a máquina</button></div>
@@ -305,7 +305,7 @@ const loadLogs = guard(async () => {
 // ---------------------------------------------------------------- terminal
 const TERMS = {}; // máquina -> { list: [{ sid, term, fit, host, title, lost }], active }
 const termsOf = (id) => (TERMS[id] = TERMS[id] || { list: [], active: null, checked: false });
-const TERM_THEME = { background: "#0b0b12", foreground: "#e6e6f0", cursor: "#a78bfa", selectionBackground: "rgba(129,140,248,.35)", black: "#1b1b26", red: "#f87171", green: "#4ade80", yellow: "#fbbf24", blue: "#60a5fa", magenta: "#ff5252", cyan: "#22d3ee", white: "#e6e6f0", brightBlack: "#6b7280", brightRed: "#fca5a5", brightGreen: "#86efac", brightYellow: "#fde047", brightBlue: "#93c5fd", brightMagenta: "#d8b4fe", brightCyan: "#67e8f9", brightWhite: "#ffffff" };
+const TERM_THEME = { background: "#0c252f", foreground: "#e6e6f0", cursor: "#8fb8f5", selectionBackground: "rgba(129,140,248,.35)", black: "#163b47", red: "#f87171", green: "#4ade80", yellow: "#fbbf24", blue: "#60a5fa", magenta: "#e879f9", cyan: "#22d3ee", white: "#e6e6f0", brightBlack: "#6b7280", brightRed: "#fca5a5", brightGreen: "#86efac", brightYellow: "#fde047", brightBlue: "#93c5fd", brightMagenta: "#d8b4fe", brightCyan: "#67e8f9", brightWhite: "#ffffff" };
 function terminalTab() { return `<div class="term-tabs" id="termTabs"></div><div id="termBox" data-noi18n></div><p class="faint" style="margin:8px 0 0">Terminal de administrador (root) da máquina, pela conexão segura do agente, sem senha. Copiar: Ctrl+Shift+C ou selecionar e clicar com o botão direito. Colar: Ctrl+Shift+V ou botão direito.</p>`; }
 function termCreate(nodeId, sid) {
   const host = document.createElement("div"); host.className = "term-host";
