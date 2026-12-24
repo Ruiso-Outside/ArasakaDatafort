@@ -34,6 +34,7 @@ function api(method, p, body, { raw = false, headers = {} } = {}) {
     req.on("error", reject); if (data) req.write(data); req.end();
   });
 }
+const dataOf = (id) => path.join(TMP, "data", "servers", id, "data");
 const until = async (fn, ms = 15000) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { if (await fn()) return true; await sleep(250); } return false; };
 
 (async () => {
@@ -108,6 +109,14 @@ const until = async (fn, ms = 15000) => { const t0 = Date.now(); while (Date.now
     ok(r.status === 200 && (await api("GET", `/api/servers/${id}/files?path=/`)).body.items.some((f) => f.name === "server.jar"), "restaurou o arquivo apagado");
     r = await api("GET", `/api/servers/${id}/backups/${bid}/download`, null, { raw: true });
     ok(r.status === 200 && r.body[0] === 0x1f && r.body[1] === 0x8b, "download do backup (.tar.gz)");
+
+    // com o servidor ligado, o log cresce enquanto o tar lê
+    fs.writeFileSync(path.join(dataOf(id), "vivo.log"), Buffer.alloc(40e6, "a"));
+    const grow = setInterval(() => fs.appendFileSync(path.join(dataOf(id), "vivo.log"), "linha\n"), 1);
+    r = await api("POST", `/api/servers/${id}/backups`, { note: "ligado" });
+    clearInterval(grow);
+    ok(r.status === 200 && r.body.size > 0, "backup com o servidor escrevendo");
+    ok(!fs.existsSync(dataOf(id) + ".anterior") && !fs.existsSync(dataOf(id) + ".restaurando"), "restaurar não deixa pastas sobrando");
 
     console.log("configurações, agendamentos e quedas");
     r = await api("PATCH", `/api/servers/${id}`, { name: "Minecraft da galera", limits: { memory: 3072 }, vars: { MAX_PLAYERS: 30 }, schedules: [{ cron: "0 4 * * *", action: "restart" }], ports: [25570] });
