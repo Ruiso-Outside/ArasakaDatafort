@@ -42,7 +42,7 @@ function run(c) {
     const dest = path.join(host, env.GAME_DIR || "game");
     fs.mkdirSync(dest, { recursive: true });
     out(c, `[fake] extraindo ${env.PKG} em ${env.GAME_DIR}\n`);
-    require("child_process").execFile(path.join(process.env.SystemRoot || "C:\\Windows", "System32", "tar.exe"), ["-xf", pkgFile, "-C", dest], (err) => {
+    require("child_process").execFile((process.platform === "win32" ? path.join(process.env.SystemRoot || "C:\\Windows", "System32", "tar.exe") : "tar"), ["-xf", pkgFile, "-C", dest], (err) => {
       if (err) out(c, `[fake] erro: ${err.message}\n`); else out(c, "Pacote extraído.\n");
       exit(c, err ? 1 : 0);
     });

@@ -1,0 +1,21 @@
+# Publica sozinho: cada mudança no main é montada, testada na Central (Windows e Linux) e vira um Release.
+# As regras (versão, novidades, tentar de novo) estão em ArasakaCentral/docs/DEVELOPERS.md, "Canal de atualização".
+name: Release
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", ".gitignore", "test/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: release
+  cancel-in-progress: false
+jobs:
+  release:
+    uses: Ruiso-Outside/ArasakaCentral/.github/workflows/release-automatico.yml@main
+    with:
+      nome: Servidores
+      montar: node scripts/make-module.js && node scripts/make-agent.js
+      # o agente e o instalador saem juntos: as máquinas baixam os dois do último Release
+      arquivos: piphin-module-server-*.zip piphin-agent.tar.gz install.sh
