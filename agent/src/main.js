@@ -118,7 +118,7 @@ route("GET", "/api/node", true, async () => {
 });
 route("PATCH", "/api/node", true, async (req) => {
   const b = await readJson(req);
-  if (b.name) { cfg.name = String(b.name).trim().slice(0, 60) || cfg.name; const disk = JSON.parse(fs.readFileSync(CONFIG, "utf8")); disk.name = cfg.name; fs.writeFileSync(CONFIG, JSON.stringify(disk, null, 2)); }
+  if (b.name) { cfg.name = String(b.name).trim().slice(0, 60) || cfg.name; const disk = JSON.parse(fs.readFileSync(CONFIG, "utf8")); disk.name = cfg.name; fs.writeFileSync(CONFIG + ".tmp", JSON.stringify(disk, null, 2), { mode: 0o600 }); fs.renameSync(CONFIG + ".tmp", CONFIG); }
   return { name: cfg.name };
 });
 route("GET", "/api/node/stats", true, () => host.stats(cfg.dataDir));
